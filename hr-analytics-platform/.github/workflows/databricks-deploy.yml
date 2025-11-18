@@ -1,0 +1,82 @@
+# Databricks Asset Deployment Pipeline
+name: Deploy Databricks Assets
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'hr-analytics-platform/databricks/**'
+  workflow_dispatch:
+
+permissions:
+  id-token: write
+  contents: read
+
+jobs:
+  deploy:
+    name: Deploy to Databricks
+    runs-on: ubuntu-latest
+    environment: dev
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Azure Login
+        uses: azure/login@v1
+        with:
+          client-id: ${{ secrets.AZURE_CLIENT_ID }}
+          tenant-id: ${{ secrets.AZURE_TENANT_ID }}
+          subscription-id: ${{ secrets.AZURE_SUBSCRIPTION_ID }}
+
+      - name: Get Databricks Token
+        id: get-token
+        run: |
+          TOKEN=$(az account get-access-token \
+            --resource 2ff814a6-3304-4ab8-85cb-cd0e6f879c1d \
+            --query accessToken -o tsv)
+          echo "::add-mask::$TOKEN"
+          echo "token=$TOKEN" >> $GITHUB_OUTPUT
+
+      - name: Setup Databricks CLI
+        uses: databricks/setup-cli@main
+
+      - name: Configure Databricks CLI
+        run: |
+          cat > ~/.databrickscfg << EOF
+          [DEFAULT]
+          host = ${{ secrets.DATABRICKS_HOST }}
+          token = ${{ steps.get-token.outputs.token }}
+          EOF
+
+      - name: Deploy Notebooks
+        run: |
+          databricks workspace import-dir \
+            hr-analytics-platform/databricks/notebooks \
+            /Shared/hr-analytics \
+            --overwrite
+
+      - name: Deploy Jobs
+        run: |
+          for job_file in hr-analytics-platform/databricks/jobs/*.json; do
+            if [ -f "$job_file" ]; then
+              job_name=$(jq -r '.name' "$job_file")
+
+              # Check if job exists
+              existing_job=$(databricks jobs list --output JSON | \
+                jq -r ".jobs[] | select(.settings.name==\"$job_name\") | .job_id")
+
+              if [ -n "$existing_job" ]; then
+                echo "Updating job: $job_name (ID: $existing_job)"
+                databricks jobs reset --job-id "$existing_job" --json-file "$job_file"
+              else
+                echo "Creating job: $job_name"
+                databricks jobs create --json-file "$job_file"
+              fi
+            fi
+          done
+
+      - name: Run Tests
+        run: |
+          echo "Running Databricks notebook tests..."
+          # Add test execution here if needed

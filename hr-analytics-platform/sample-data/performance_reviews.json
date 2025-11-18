@@ -1,0 +1,92 @@
+[
+  {
+    "review_id": "REV001",
+    "employee_id": "EMP001",
+    "review_period": "2023-H2",
+    "manager_id": "EMP010",
+    "rating": 4.2,
+    "goals_met": 8,
+    "review_date": "2024-01-15"
+  },
+  {
+    "review_id": "REV002",
+    "employee_id": "EMP002",
+    "review_period": "2023-H2",
+    "manager_id": "EMP011",
+    "rating": 4.5,
+    "goals_met": 9,
+    "review_date": "2024-01-20"
+  },
+  {
+    "review_id": "REV003",
+    "employee_id": "EMP003",
+    "review_period": "2023-H2",
+    "manager_id": "EMP010",
+    "rating": 4.8,
+    "goals_met": 10,
+    "review_date": "2024-01-18"
+  },
+  {
+    "review_id": "REV004",
+    "employee_id": "EMP004",
+    "review_period": "2023-H2",
+    "manager_id": "EMP012",
+    "rating": 3.8,
+    "goals_met": 7,
+    "review_date": "2024-01-22"
+  },
+  {
+    "review_id": "REV005",
+    "employee_id": "EMP001",
+    "review_period": "2023-H1",
+    "manager_id": "EMP010",
+    "rating": 4.0,
+    "goals_met": 8,
+    "review_date": "2023-07-15"
+  },
+  {
+    "review_id": "REV006",
+    "employee_id": "EMP003",
+    "review_period": "2023-H1",
+    "manager_id": "EMP010",
+    "rating": 4.5,
+    "goals_met": 9,
+    "review_date": "2023-07-18"
+  },
+  {
+    "review_id": "REV007",
+    "employee_id": "EMP007",
+    "review_period": "2023-H2",
+    "manager_id": "EMP012",
+    "rating": 4.1,
+    "goals_met": 8,
+    "review_date": "2024-01-25"
+  },
+  {
+    "review_id": "REV008",
+    "employee_id": "EMP008",
+    "review_period": "2023-H2",
+    "manager_id": "EMP003",
+    "rating": 3.5,
+    "goals_met": 6,
+    "review_date": "2024-01-28"
+  },
+  {
+    "review_id": "REV009",
+    "employee_id": "EMP009",
+    "review_period": "2023-H2",
+    "manager_id": "EMP013",
+    "rating": 4.3,
+    "goals_met": 8,
+    "review_date": "2024-01-30"
+  },
+  {
+    "review_id": "REV010",
+    "employee_id": "EMP010",
+    "review_period": "2023-H2",
+    "manager_id": "EMP014",
+    "rating": 4.7,
+    "goals_met": 9,
+    "review_date": "2024-02-01"
+  }
+]
